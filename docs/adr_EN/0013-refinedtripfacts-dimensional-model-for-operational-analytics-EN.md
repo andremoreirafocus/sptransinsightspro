@@ -3,6 +3,8 @@
 **Date:** 2026-06-16  
 **Status:** Accepted
 
+> **Note:** `alertservice` has been deprecated ([ADR-0009](./0009-alertservice-design-EN.md)). The mentions of it in this ADR (quality report sent to `alertservice` with WARN/FAIL thresholds) reflect the context at the time of the decision: alerting is now derived from the structured log events by the observability stack ([ADR-0011](./0011-structured-logging-with-canonical-contract-and-decoupled-transport-EN.md)). The decision to reject dbt remains valid.
+
 ## Context
 
 ADR-0012 established Metabase self-hosted as the BI platform, consuming the refined layer in the analytical PostgreSQL (`postgres`). This ADR decides **what** that layer offers for operational analytics: a dedicated dimensional model, materialized in the database itself.

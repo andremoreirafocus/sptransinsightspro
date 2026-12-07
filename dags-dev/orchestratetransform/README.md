@@ -63,5 +63,3 @@ Crie `dags-dev/orchestratetransform/.env` com base em `.env.example` preenchendo
 ```shell
 python orchestratetransform-v1.py
 ```
-
-## Estrutura da tabela de posições instantâneas enriquecidas criadas neste subprojeto usando comando equivalente SQL:

@@ -186,8 +186,10 @@ To preserve production-environment stability, the project adopts a promotion-bas
 To promote a pipeline, for example `transformlivedata`, use the gateway script that automatically runs syntax checks, SAST, type checking, and unit tests before synchronizing files to production:
 
 ```shell
-# Syntax: python automation/promote_pipeline.py <pipeline_name>
-python automation/promote_pipeline.py transformlivedata
+# Syntax: python automation/promote_pipeline.py <pipeline_name> --check|--prod
+# --check: validations only | --prod: validations + sync to production
+python automation/promote_pipeline.py transformlivedata --check
+python automation/promote_pipeline.py transformlivedata --prod
 ```
 
 This script performs the following steps:

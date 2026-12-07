@@ -84,7 +84,7 @@ airflow variables import variables_and_connections/refinedfinishedtrips_general.
 airflow variables import variables_and_connections/updatelatestpositions_general.json
 ```
 
-O arquivo [variables.json](/home/andrem/projetos/sptransinsightspro/airflow/variables_and_connections/variables.json) já contém:
+O arquivo [variables.json](./variables_and_connections/variables.json) já contém:
 - `orchestratetransform_general`
 - `refinedsynctripdetails_general`
 

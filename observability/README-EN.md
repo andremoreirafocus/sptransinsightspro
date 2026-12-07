@@ -132,11 +132,11 @@ Dashboards are provisioned automatically from `grafana/provisioning/dashboards/`
 
 Dashboard screenshots are in each pipeline's README, alongside the full panel inventory and Loki queries:
 
-- [extractloadlivedata](../extractloadlivedata/README.md#dashboard-grafana) — errors and warnings per execution, execution time per phase
-- [transformlivedata](../dags-dev/transformlivedata/README.md#dashboard-grafana) — executions, duration per phase, acceptance rate, record volume
-- [refinedfinishedtrips](../dags-dev/refinedfinishedtrips/README.md#dashboard-grafana) — executions, trip volume, extraction quality, position data freshness
-- [gtfs](../dags-dev/gtfs/README.md#dashboard-grafana) — executions, duration per phase, trip_details row count, extracted files
-- [refinedtripfacts](../dags-dev/refinedtripfacts/README.md#observabilidade-stack-loki--grafana) — executions, volume and loss rates, domain violations, dim_time coverage
+- [extractloadlivedata](../extractloadlivedata/README-EN.md#grafana-dashboard) — errors and warnings per execution, execution time per phase
+- [transformlivedata](../dags-dev/transformlivedata/README-EN.md#grafana-dashboard) — executions, duration per phase, acceptance rate, record volume
+- [refinedfinishedtrips](../dags-dev/refinedfinishedtrips/README-EN.md#grafana-dashboard) — executions, trip volume, extraction quality, position data freshness
+- [gtfs](../dags-dev/gtfs/README-EN.md#grafana-dashboard) — executions, duration per phase, trip_details row count, extracted files
+- [refinedtripfacts](../dags-dev/refinedtripfacts/README-EN.md#observability-loki--grafana-stack) — executions, volume and loss rates, domain violations, dim_time coverage
 
 After editing a dashboard JSON, bump its `version` field and reload without restarting Grafana:
 

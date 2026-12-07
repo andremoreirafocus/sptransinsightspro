@@ -162,8 +162,10 @@ Para garantir a estabilidade do ambiente de produção, o projeto adota um fluxo
 Para promover uma pipeline (ex: `transformlivedata`), utilize o script de gateway que realiza automaticamente a verificação de sintaxe (Linting), SAST, type checking e testes unitários antes de sincronizar os arquivos com a produção:
 
 ```shell
-# Sintaxe: python automation/promote_pipeline.py <nome_da_pipeline>
-python automation/promote_pipeline.py transformlivedata
+# Sintaxe: python automation/promote_pipeline.py <nome_da_pipeline> --check|--prod
+# --check: apenas validações | --prod: validações + sincronização com produção
+python automation/promote_pipeline.py transformlivedata --check
+python automation/promote_pipeline.py transformlivedata --prod
 ```
 
 Este script realiza os seguintes passos:

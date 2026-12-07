@@ -34,7 +34,7 @@ Returns a dict with:
 
 Shared quality reporting infrastructure used by all pipelines. Provides the common contract for building, persisting, and notifying quality reports.
 
-> **Pré-requisito:** as funções cujo resultado se destina a um consumidor de notificação — `build_quality_summary` (cujo bloco de summary é consumido por um `alertservice`) e qualquer caminho de envio via webhook — pressupõem que um `alertservice` faça parte da arquitetura implantada. Esse serviço não está presente em todas as implantações; verifique se ele existe antes de utilizar essas funções.
+> **Nota:** o `alertservice` foi descontinuado ([ADR-0009](../../docs/adr/0009-alertservice.md)). O bloco de summary produzido por `build_quality_summary` é parte do relatório de qualidade persistido; não há mais envio via webhook. Os alertas são derivados dos eventos de log estruturados pela stack de observabilidade ([ADR-0011](../../docs/adr/0011-logging-estruturado-com-contrato-canonico-e-transporte-desacoplado.md)).
 
 **`build_quality_report_path(metadata_bucket, quality_report_folder, pipeline_name, batch_ts, filename_suffix="", filename_label=None)`**
 Builds the partitioned MinIO path for a quality report.
@@ -42,7 +42,7 @@ Builds the partitioned MinIO path for a quality report.
 Returns `"{bucket}/{folder}/{pipeline}/year=.../month=.../day=.../hour=.../quality-report-{label}_{HHMM}{suffix}.json"`.
 
 **`build_quality_summary(pipeline, execution_id, status, acceptance_rate, rows_failed, quality_report_path, failure_phase=None, failure_message=None, **extra_fields)`**
-Builds the standardised summary block consumed by the alertservice.
+Builds the standardised summary block embedded in the quality report.
 Mandatory fields form the common contract (`contract_version`, `pipeline`, `execution_id`, `status`, `acceptance_rate`, `rows_failed`, `quality_report_path`, `failure_phase`, `failure_message`, `generated_at_utc`).
 Pipeline-specific fields are passed as `**extra_fields` and merged flat.
 `status` must be one of `"PASS"`, `"WARN"`, or `"FAIL"`. `acceptance_rate` is always a continuous float (0.0–1.0).

@@ -3,6 +3,8 @@
 **Data:** 2026-06-16  
 **Status:** Aceito
 
+> **Nota:** o `alertservice` foi deprecado ([ADR-0009](./0009-alertservice.md)). As menções a ele neste ADR (relatório de qualidade enviado ao `alertservice` com limiares WARN/FAIL) refletem o contexto da época da decisão: o alerta passou a ser derivado dos eventos de log estruturados pela stack de observabilidade ([ADR-0011](./0011-logging-estruturado-com-contrato-canonico-e-transporte-desacoplado.md)). A decisão de rejeitar o dbt permanece válida.
+
 ## Contexto
 
 O ADR-0012 estabeleceu o Metabase self-hosted como plataforma de BI, consumindo a camada refined no PostgreSQL analítico (`postgres`). Este ADR decide **o que** essa camada oferece para o analytics operacional: um modelo dimensional dedicado, materializado no próprio banco.

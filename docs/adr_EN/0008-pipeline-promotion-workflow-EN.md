@@ -3,6 +3,8 @@
 **Date:** 2026-04-15  
 **Status:** Accepted
 
+> **Note:** the workflow has evolved since this ADR. Today `automation/promote_pipeline.py` requires one of the flags `--check` (validations only) or `--prod` (validations + sync), also runs `bandit` (SAST) and `mypy` (type checking) in addition to `ruff` and `pytest`, and synchronizes the shared modules `infra/`, `quality/`, `observability/`, and `pipeline_configurator/`. See [automation/README-EN.md](../../automation/README-EN.md) for the current behavior. The decision for explicit promotion with a quality gate remains valid.
+
 ## Context
 
 Pipelines are developed as directly executable Python code, without Airflow, in the `dags-dev/` directory. The production environment is Airflow, whose `dags_folder` points to `airflow/dags/`.

@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O projeto precisa ingerir dados brutos da API SPTrans a cada 2 minutos e disponibilizá-los para uma camada de visualização (PowerBI) com baixa latência. Os dados precisam ser enriquecidos com informações GTFS, validados segundo regras de qualidade e disponibilizados em formatos diferentes dependendo do consumidor:
+O projeto precisa ingerir dados brutos da API SPTrans a cada 2 minutos e disponibilizá-los para uma camada de visualização com baixa latência. Os dados precisam ser enriquecidos com informações GTFS, validados segundo regras de qualidade e disponibilizados em formatos diferentes dependendo do consumidor:
 
 - Dados históricos completos precisam de consultas analíticas eficientes sobre grandes volumes.
 - A visualização em tempo real precisa de respostas com latência de milissegundos.

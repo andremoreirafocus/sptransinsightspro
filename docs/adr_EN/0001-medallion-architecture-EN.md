@@ -5,7 +5,7 @@
 
 ## Context
 
-The project needs to ingest raw data from the SPTrans API every 2 minutes and make it available to a visualization layer (Power BI) with low latency. The data must be enriched with GTFS information, validated according to quality rules, and made available in different formats depending on the consumer:
+The project needs to ingest raw data from the SPTrans API every 2 minutes and make it available to a visualization layer with low latency. The data must be enriched with GTFS information, validated according to quality rules, and made available in different formats depending on the consumer:
 
 - Complete historical data requires efficient analytical queries over large volumes.
 - Real-time visualization requires responses with millisecond latency.
