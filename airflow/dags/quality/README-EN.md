@@ -34,7 +34,7 @@ Returns a dict with:
 
 Shared quality reporting infrastructure used by all pipelines. Provides the common contract for building, persisting, and notifying quality reports.
 
-> **Prerequisite:** the functions whose output targets a notification consumer — `build_quality_summary` (its summary block is consumed by an `alertservice`) and any webhook-send path — assume an `alertservice` is part of the deployed architecture. That service is not present in every deployment; check whether it exists before relying on these functions.
+> **Note:** `alertservice` has been retired (ADR-0009). The summary block produced by `build_quality_summary` is part of the persisted quality report; there is no webhook delivery anymore. Alerts are derived from the structured log events by the observability stack (ADR-0011).
 
 **`build_quality_report_path(metadata_bucket, quality_report_folder, pipeline_name, batch_ts, filename_suffix="", filename_label=None)`**
 Builds the partitioned MinIO path for a quality report.
@@ -42,7 +42,7 @@ Builds the partitioned MinIO path for a quality report.
 Returns `"{bucket}/{folder}/{pipeline}/year=.../month=.../day=.../hour=.../quality-report-{label}_{HHMM}{suffix}.json"`.
 
 **`build_quality_summary(pipeline, execution_id, status, acceptance_rate, rows_failed, quality_report_path, failure_phase=None, failure_message=None, **extra_fields)`**
-Builds the standardized summary block consumed by the alertservice.
+Builds the standardized summary block embedded in the quality report.
 Mandatory fields form the common contract (`contract_version`, `pipeline`, `execution_id`, `status`, `acceptance_rate`, `rows_failed`, `quality_report_path`, `failure_phase`, `failure_message`, `generated_at_utc`).
 Pipeline-specific fields are passed as `**extra_fields` and merged flat.
 `status` must be one of `"PASS"`, `"WARN"`, or `"FAIL"`. `acceptance_rate` is always a continuous float (0.0–1.0).

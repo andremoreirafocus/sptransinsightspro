@@ -34,7 +34,7 @@ Returns a dict with:
 
 Shared quality reporting infrastructure used by all pipelines. Provides the common contract for building, persisting, and notifying quality reports.
 
-> **Nota:** o `alertservice` foi descontinuado ([ADR-0009](../../docs/adr/0009-alertservice.md)). O bloco de summary produzido por `build_quality_summary` é parte do relatório de qualidade persistido; não há mais envio via webhook. Os alertas são derivados dos eventos de log estruturados pela stack de observabilidade ([ADR-0011](../../docs/adr/0011-logging-estruturado-com-contrato-canonico-e-transporte-desacoplado.md)).
+> **Nota:** o `alertservice` foi descontinuado (ADR-0009). O bloco de summary produzido por `build_quality_summary` é parte do relatório de qualidade persistido; não há mais envio via webhook. Os alertas são derivados dos eventos de log estruturados pela stack de observabilidade (ADR-0011).
 
 **`build_quality_report_path(metadata_bucket, quality_report_folder, pipeline_name, batch_ts, filename_suffix="", filename_label=None)`**
 Builds the partitioned MinIO path for a quality report.

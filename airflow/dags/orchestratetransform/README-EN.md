@@ -73,5 +73,3 @@ Run:
 ```bash
 python orchestratetransform-v1.py
 ```
-
-## Structure of the enriched real-time positions table created by this subproject using an equivalent SQL command
